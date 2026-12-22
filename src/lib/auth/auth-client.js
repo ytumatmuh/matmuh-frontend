@@ -28,6 +28,11 @@ const HINT_KEY = "matmuh:auth-hint";
 // exchange on the way back: a first login has set no session hint yet.
 const CALLBACK_PARAM = "auth";
 const CALLBACK_VALUE = "callback";
+// Added by the backend when the login did not go through.
+const ERROR_PARAM = "error";
+// Where the login started. The backend forgets the page when its session
+// expires mid-login and falls back to `/auth/callback`, which reads this.
+const START_KEY = "matmuh:signin-from";
 
 /**
  * Dev-only escape hatch. The login redirect needs `http://localhost:3000` in the
@@ -45,6 +50,8 @@ let accessToken = DEV_TOKEN;
 let expiresAt = DEV_TOKEN ? Number.MAX_SAFE_INTEGER : 0;
 /** @type {Promise<boolean> | null} */
 let inflight = null;
+/** @type {string | null} */
+let signInError = null;
 
 /** @type {Set<() => void>} */
 const listeners = new Set();
@@ -125,6 +132,7 @@ async function doRefresh() {
     accessToken = body.accessToken ?? "";
     expiresAt = Date.now() + (Number(body.expiresInSeconds) || 0) * 1000;
     setHint(accessToken !== "");
+    if (accessToken) signInError = null;
     if (!had && accessToken) emit();
     return accessToken !== "";
   };
@@ -138,9 +146,10 @@ const refresh = () =>
     inflight = null;
   }));
 
-function stripCallbackParam() {
+function stripCallbackParams() {
   const url = new URL(window.location.href);
   url.searchParams.delete(CALLBACK_PARAM);
+  url.searchParams.delete(ERROR_PARAM);
   window.history.replaceState(null, "", url.toString());
 }
 
@@ -195,8 +204,33 @@ export const authClient = {
   signIn(returnTo) {
     if (typeof window === "undefined") return;
     const back = new URL(returnTo ?? window.location.href);
+    try {
+      sessionStorage.setItem(START_KEY, back.href);
+    } catch {
+      /* ignore */
+    }
     back.searchParams.set(CALLBACK_PARAM, CALLBACK_VALUE);
     window.location.href = `${API}/auth/login?redirectUri=${encodeURIComponent(back.toString())}`;
+  },
+
+  /** The page the last login in this tab started from, or null. */
+  signInStart() {
+    try {
+      return sessionStorage.getItem(START_KEY);
+    } catch {
+      return null;
+    }
+  },
+
+  /**
+   * Why the login that just came back failed, or null. The code is taken from
+   * the address, so match it against known ones and never show it.
+   */
+  signInError: () => signInError,
+
+  dismissSignInError() {
+    signInError = null;
+    emit();
   },
 
   async signOut() {
@@ -215,15 +249,18 @@ export const authClient = {
   /**
    * Mount probe: exchange the cookie for a token when we just came back from
    * login (`?auth=callback`) or a hint says a session may exist. Anonymous
-   * visitors (neither) make no network call.
+   * visitors (neither) make no network call, and nor does a failed login: it
+   * comes back with `error` and no cookie to exchange.
    * @returns {Promise<boolean>} whether a session resolved.
    */
   async bootstrap() {
     if (typeof window === "undefined") return false;
     const params = new URLSearchParams(window.location.search);
     const returning = params.get(CALLBACK_PARAM) === CALLBACK_VALUE;
-    if (returning) stripCallbackParam();
-    if (!returning && !getHint()) return false;
+    const failed = params.has(ERROR_PARAM);
+    if (failed) signInError = params.get(ERROR_PARAM);
+    if (returning || failed) stripCallbackParams();
+    if ((!returning || failed) && !getHint()) return false;
     return refresh();
   },
 

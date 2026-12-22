@@ -5,6 +5,7 @@ import { translate } from "@/i18n";
 import { AlternateLocaleProvider } from "@/app/lib/alternate-locale.jsx";
 import HtmlLang from "@/app/lib/html-lang.jsx";
 import FileSession from "@/app/components/FileSession";
+import SignInError from "@/app/components/SignInError";
 import Header from "@/app/components/Header/Header";
 import Footer from "@/app/components/Footer";
 import ScrollToTop from "@/app/components/ScrollToTop";
@@ -26,6 +27,7 @@ export default async function LocaleLayout({ children, params }) {
             {translate(locale, "İçeriğe atla")}
           </a>
           <Header />
+          <SignInError />
           <main id="icerik" className="flex-1">
             {children}
           </main>
