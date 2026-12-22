@@ -99,8 +99,8 @@ export default function Header() {
       </div>
 
       <div className="relative z-20 bg-primary-500">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between">
-          <Link href={href("/")} className="shrink-0 py-2">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-1.5 sm:gap-0">
+          <Link href={href("/")} className="min-w-0 sm:shrink-0 py-2">
             <Image
               src={locale === "en" ? "/main-logo-en.svg" : "/main-logo.svg"}
               alt={
