@@ -1,17 +1,9 @@
 "use client";
 
-import { useCmsRoute } from "inscribed";
 import { CircleAlert, Info, X } from "lucide-react";
 
-import { DEFAULT_LOCALE } from "@/i18n";
 import { useT } from "@/i18n/useT";
 import { useAuth } from "@/lib/auth";
-
-// Who a visitor should turn to, as it ends the sentences below.
-const CONTACT = {
-  tr: "bölümle iletişime geçin",
-  en: "contact the department",
-};
 
 const STUDENT_ACCOUNT = {
   title: "Öğrenci hesabı gerekli",
@@ -26,7 +18,7 @@ const MESSAGES = new Map([
     "department",
     {
       title: "Giriş bölüm öğrencilerine açık",
-      text: "Yalnızca Matematik Mühendisliği (Türkçe ve İngilizce) öğrencileri giriş yapabilir. Bölümün öğrencisiyseniz {contact}.",
+      text: "Yalnızca Matematik Mühendisliği (Türkçe ve İngilizce) öğrencileri giriş yapabilir.",
     },
   ],
   [
@@ -48,12 +40,11 @@ const MESSAGES = new Map([
 
 const ANY_OTHER = {
   title: "Giriş yapılamadı",
-  text: "Beklenmeyen bir sorun oluştu. Biraz sonra yeniden deneyin, sorun sürerse {contact}.",
+  text: "Beklenmeyen bir sorun oluştu. Biraz sonra yeniden deneyin.",
 };
 
 export default function SignInError() {
   const t = useT();
-  const { locale } = useCmsRoute();
   const { signInError, dismissSignInError } = useAuth();
   const message = signInError === null ? null : (MESSAGES.get(signInError) ?? ANY_OTHER);
   const Icon = message?.calm ? Info : CircleAlert;
@@ -71,7 +62,7 @@ export default function SignInError() {
           <div className="min-w-0 flex-1 py-px">
             <p className="text-[13px] font-semibold text-primary-700">{t(message.title)}</p>
             <p className="mt-1 text-[12px] leading-relaxed wrap-break-word text-primary-500/75">
-              {t(message.text, { contact: CONTACT[locale] ?? CONTACT[DEFAULT_LOCALE] })}
+              {t(message.text)}
             </p>
           </div>
           <button
