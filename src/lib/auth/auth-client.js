@@ -177,6 +177,9 @@ export const authClient = {
     return (await refresh()) ? accessToken : "";
   },
 
+  /** Whether the held token, and with it the access cookie, is still good. */
+  isFresh: () => !isStale(),
+
   /** Decoded payload of the held token, for UI decisions only. */
   claims: () => (accessToken ? decodeClaims(accessToken) : null),
 

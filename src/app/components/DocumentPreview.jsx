@@ -1,6 +1,7 @@
 "use client";
 
 import { Download, ExternalLink, FileText } from "lucide-react";
+import { FileEmbed } from "./FileSession";
 import Modal from "./Modal";
 import { useMediaQuery } from "@/app/lib/useWideViewport";
 import { useT } from "@/i18n/useT";
@@ -24,7 +25,7 @@ const ACTION =
 
 function PdfBody({ href, label, inline }) {
   const t = useT();
-  if (inline) return <iframe src={href} title={label} className="h-full w-full border-0" />;
+  if (inline) return <FileEmbed key={href} href={href} label={label} />;
 
   return (
     <div className="flex flex-col items-center justify-center gap-4 px-6 py-10 text-center">
@@ -70,8 +71,7 @@ export default function DocumentPreview({ open, onClose, label, href, kind, prev
           }`}
         >
           {isImage ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={source} alt={label} className="h-full w-full object-contain" />
+            <FileEmbed key={source} href={source} label={label} image />
           ) : (
             <PdfBody href={source} label={label} inline={inline} />
           )}

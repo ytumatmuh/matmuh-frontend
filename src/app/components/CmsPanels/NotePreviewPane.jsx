@@ -16,6 +16,7 @@ import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 import { Download, ExternalLink, FileText, X } from "lucide-react";
 
+import { FileEmbed } from "@/app/components/FileSession";
 import { useMediaQuery, useWideViewport } from "@/app/lib/useWideViewport";
 import { useDrawerVisible } from "./useDrawerVisible";
 
@@ -106,11 +107,8 @@ export default function NotePreviewPane({ note, onClose, anchorRef }) {
             embeds ? "min-h-0 flex-1" : "shrink-0"
           }`}
         >
-          {isImage ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={source} alt={note.title} className="h-full w-full object-contain" />
-          ) : inlineDoc ? (
-            <iframe src={source} title={note.title} className="h-full w-full border-0" />
+          {embeds ? (
+            <FileEmbed key={source} href={source} label={note.title} image={isImage} />
           ) : (
             <div className="flex flex-col items-center justify-center gap-4 px-6 py-10 text-center">
               <FileText size={30} strokeWidth={1.25} className="text-primary-500/70" />
