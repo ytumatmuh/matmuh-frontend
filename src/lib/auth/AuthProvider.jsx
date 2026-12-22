@@ -29,6 +29,8 @@ const AuthContext = createContext(null);
  * @property {AuthUser|null} user
  * @property {boolean} isAuthenticated
  * @property {boolean} isLoading      True until the mount probe settles.
+ * @property {string|null} signInError   Code of the login that just failed; "" when it had none.
+ * @property {() => void} dismissSignInError
  * @property {(returnTo?: string) => void} signIn
  * @property {() => Promise<void>} signOut
  * @property {() => Promise<string>} getAccessToken   Fresh bearer, or "" for anonymous.
@@ -51,12 +53,15 @@ function readUser() {
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(/** @type {AuthUser|null} */ (null));
+  const [signInError, setSignInError] = useState(/** @type {string|null} */ (null));
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     let alive = true;
     const sync = () => {
-      if (alive) setUser(readUser());
+      if (!alive) return;
+      setUser(readUser());
+      setSignInError(authClient.signInError());
     };
     // Subscribe before the probe so a transition it triggers isn't missed.
     const unsub = authClient.onChange(sync);
@@ -74,10 +79,20 @@ export function AuthProvider({ children }) {
   const signIn = useCallback((returnTo) => authClient.signIn(returnTo), []);
   const signOut = useCallback(() => authClient.signOut(), []);
   const getAccessToken = useCallback(() => authClient.getAccessToken(), []);
+  const dismissSignInError = useCallback(() => authClient.dismissSignInError(), []);
 
   const value = useMemo(
-    () => ({ user, isAuthenticated: user != null, isLoading, signIn, signOut, getAccessToken }),
-    [user, isLoading, signIn, signOut, getAccessToken],
+    () => ({
+      user,
+      isAuthenticated: user != null,
+      isLoading,
+      signIn,
+      signOut,
+      getAccessToken,
+      signInError,
+      dismissSignInError,
+    }),
+    [user, isLoading, signIn, signOut, getAccessToken, signInError, dismissSignInError],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
