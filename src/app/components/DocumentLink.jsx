@@ -31,6 +31,7 @@ export default function DocumentLink({ label, href, kind, term, size, style, pre
         target="_blank"
         rel="noopener noreferrer"
         onClick={handleClick}
+        data-opens-preview={previewable || undefined}
         className="flex items-center gap-3 flex-1 min-w-0"
       >
         <FileText className="size-4 shrink-0 text-secondary-700" />

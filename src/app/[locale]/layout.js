@@ -4,6 +4,7 @@ import { CmsPage } from "@/app/lib/cms.jsx";
 import { translate } from "@/i18n";
 import { AlternateLocaleProvider } from "@/app/lib/alternate-locale.jsx";
 import HtmlLang from "@/app/lib/html-lang.jsx";
+import FileSession from "@/app/components/FileSession";
 import Header from "@/app/components/Header/Header";
 import Footer from "@/app/components/Footer";
 import ScrollToTop from "@/app/components/ScrollToTop";
@@ -30,6 +31,7 @@ export default async function LocaleLayout({ children, params }) {
           </main>
           <Footer />
           <ScrollToTop />
+          <FileSession />
         </div>
       </AlternateLocaleProvider>
     </CmsPage>
