@@ -122,7 +122,7 @@ export default function Header() {
                 initial={{ opacity: 0, x: 8 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                className="hidden lg:flex items-center gap-6"
+                className={`hidden lg:flex items-center ${locale === "en" ? "gap-4 min-[1072px]:gap-6" : "gap-6"}`}
               >
                 {navigationItems.map((item) => (
                   <NavItems key={item.label} item={item}>
