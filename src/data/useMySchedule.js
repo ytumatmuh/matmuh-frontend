@@ -39,6 +39,7 @@ export function MyScheduleProvider({ children }) {
 
   useEffect(() => {
     if (!isAuthenticated) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- signing out has to clear the loaded schedule
       setState({ status: "signed-out", rows: [], entries: [] });
       return undefined;
     }
