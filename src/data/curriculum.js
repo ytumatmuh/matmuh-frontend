@@ -2,6 +2,7 @@ import { cache } from "react";
 import { getCmsCollection, getCmsCollectionItem } from "inscribed/server";
 
 import { cmsConfig } from "@/app/lib/cms-config.js";
+import { recordTag } from "@/app/lib/record-tag.js";
 
 const PAGE = 100;
 const TERMS = [1, 2, 3, 4, 5, 6, 7, 8];
@@ -198,7 +199,9 @@ function lectureView(lecture, locale) {
 }
 
 const getLectureBySlug = cache(async (slug) => {
-  const item = await getCmsCollectionItem(cmsConfig, "lectures", slug).catch(() => null);
+  const item = await getCmsCollectionItem(cmsConfig, "lectures", slug, {
+    tags: [recordTag("lectures")],
+  }).catch(() => null);
   return item ? { ...item.data, slug: item.slug } : null;
 });
 

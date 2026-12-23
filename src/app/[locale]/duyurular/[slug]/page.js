@@ -63,8 +63,9 @@ export default async function AnnouncementDetailPage({ params }) {
     </div>
   );
 
+  // `locale={null}`: a record without a translation is shown under /en too, not answered with a 404.
   return (
-    <CollectionItem collection="announcements" slug={slug} label={item.title}>
+    <CollectionItem collection="announcements" slug={slug} locale={null} label={item.title}>
       <AlternateLocalePaths paths={alternatePaths(item, "/duyurular")} />
       <SubHeader
         title={<CollectionField name="title" />}
