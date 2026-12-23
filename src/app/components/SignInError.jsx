@@ -22,6 +22,13 @@ const MESSAGES = new Map([
     },
   ],
   [
+    "blocked",
+    {
+      title: "Hesabınız girişe kapatıldı",
+      text: "Bu hesapla giriş yapamazsınız. Site ekibine yazabilirsiniz.",
+    },
+  ],
+  [
     "unavailable",
     {
       title: "Microsoft'a ulaşılamadı",

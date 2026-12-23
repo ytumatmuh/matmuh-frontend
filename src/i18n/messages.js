@@ -359,6 +359,8 @@ export const messages = {
     "Yalnızca @std.yildiz.edu.tr uzantılı öğrenci hesaplarıyla giriş yapılabilir. Microsoft'ta başka bir hesap açıksa o hesaptan çıkıp yeniden deneyin.": "Only @std.yildiz.edu.tr student accounts can sign in. If you are signed in to Microsoft with another account, sign out of it and try again.",
     "Giriş bölüm öğrencilerine açık": "For students of the department",
     "Yalnızca Matematik Mühendisliği (Türkçe ve İngilizce) öğrencileri giriş yapabilir.": "Only Mathematical Engineering students (Turkish and English programmes) can sign in.",
+    "Hesabınız girişe kapatıldı": "Your account has been closed for sign-in",
+    "Bu hesapla giriş yapamazsınız. Site ekibine yazabilirsiniz.": "You cannot sign in with this account. You can write to the site team.",
     "Microsoft'a ulaşılamadı": "Microsoft could not be reached",
     "Bu yüzden giriş yapılamadı. Birkaç dakika sonra yeniden deneyin.": "You could not be signed in because of this. Try again in a few minutes.",
     "Giriş tamamlanmadı": "Sign-in was not completed",
