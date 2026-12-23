@@ -18,7 +18,11 @@ export async function generateMetadata({ params }) {
   const name = [person.academicTitle, fullName(person)].filter(Boolean).join(" ");
   return {
     title: name,
-    description: [name, person.role, "Matematik Mühendisliği Bölümü"]
+    description: [
+      name,
+      person.role,
+      locale === "en" ? "Department of Mathematical Engineering" : "Matematik Mühendisliği Bölümü",
+    ]
       .filter(Boolean)
       .join(" · "),
   };

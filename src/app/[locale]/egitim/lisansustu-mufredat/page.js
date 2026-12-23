@@ -1,11 +1,15 @@
 import { getCurriculum } from "@/data/curriculum";
 
 import CurriculumPage from "../mufredat/components/CurriculumPage";
+import { pageMetadata } from "@/app/lib/metadata.js";
 
-export const metadata = {
-  title: "Müfredat - Lisansüstü",
-  description: "Matematik Mühendisliği Bölümü lisansüstü programı ders planı ve kredi bilgileri",
-};
+export const generateMetadata = pageMetadata({
+  title: { tr: "Müfredat - Lisansüstü", en: "Graduate Curriculum" },
+  description: {
+    tr: "Matematik Mühendisliği Bölümü lisansüstü programı ders planı ve kredi bilgileri",
+    en: "Course plan and credits of the graduate programme of the Department of Mathematical Engineering",
+  },
+});
 
 export default async function Page({ params }) {
   const { locale } = await params;

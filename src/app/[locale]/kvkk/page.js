@@ -1,10 +1,13 @@
 import LegalPage from "@/app/components/LegalPage";
+import { pageMetadata } from "@/app/lib/metadata.js";
 
-export const metadata = {
-  title: "KVKK Aydınlatma Metni",
-  description:
-    "6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında Matematik Mühendisliği Bölümü web sitesine ilişkin aydınlatma metni.",
-};
+export const generateMetadata = pageMetadata({
+  title: { tr: "KVKK Aydınlatma Metni", en: "Personal Data Notice" },
+  description: {
+    tr: "6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında Matematik Mühendisliği Bölümü web sitesine ilişkin aydınlatma metni.",
+    en: "Personal data notice for the website of the Department of Mathematical Engineering under the Turkish Personal Data Protection Law no. 6698.",
+  },
+});
 
 const BODY = `
 <p>6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında, Yıldız Teknik Üniversitesi Matematik Mühendisliği Bölümü web sitesi üzerinden işlenen kişisel verilere ilişkin aydınlatma metnidir. Üniversitenin genel aydınlatma metni yandaki bağlantıdan okunabilir.</p>

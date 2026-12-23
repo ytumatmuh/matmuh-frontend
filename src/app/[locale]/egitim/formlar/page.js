@@ -3,12 +3,15 @@ import { Briefcase, BookOpen, Sun } from "lucide-react";
 import RelatedPages from "@/app/components/RelatedPages";
 import QuickLinks from "@/app/components/QuickLinks";
 import FormsPage from "./components/FormsPage";
+import { pageMetadata } from "@/app/lib/metadata.js";
 
-export const metadata = {
-  title: "Formlar / Belgeler",
-  description:
-    "Matematik Mühendisliği Bölümü öğrenci dilekçeleri ve akademik-idari personel formları.",
-};
+export const generateMetadata = pageMetadata({
+  title: { tr: "Formlar / Belgeler", en: "Forms / Documents" },
+  description: {
+    tr: "Matematik Mühendisliği Bölümü öğrenci dilekçeleri ve akademik-idari personel formları.",
+    en: "Student petitions and academic and administrative staff forms of the Department of Mathematical Engineering.",
+  },
+});
 
 const RELATED = [
   { label: "Staj İşlemleri", href: "/egitim/staj", icon: Briefcase },

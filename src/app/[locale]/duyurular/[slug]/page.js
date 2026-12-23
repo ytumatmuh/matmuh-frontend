@@ -18,12 +18,16 @@ import AlternateLocalePaths from "@/app/lib/alternate-locale.jsx";
 import { translate } from "@/i18n";
 
 export async function generateMetadata({ params }) {
-  const { slug } = await params;
+  const { slug, locale } = await params;
   const item = await getAnnouncementBySlug(slug);
-  if (!item) return { title: "Duyuru bulunamadı | YTÜ Matematik Mühendisliği" };
+  if (!item) {
+    return {
+      title: locale === "en" ? "Announcement not found" : "Duyuru bulunamadı | YTÜ Matematik Mühendisliği",
+    };
+  }
 
   return {
-    title: `${item.title} | YTÜ Matematik Mühendisliği`,
+    title: locale === "en" ? item.title : `${item.title} | YTÜ Matematik Mühendisliği`,
     description: item.summary ?? undefined,
     alternates: {
       canonical: `/duyurular/${item.slug}`,
