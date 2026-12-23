@@ -6,7 +6,11 @@ name: matmuh-frontend ci
 #   official - push or dispatch on feat/official-site: :official + :official-<sha7>,
 #              deployed through DOKPLOY_OFFICIAL_WEBHOOK. Never :latest.
 #   branch   - dispatch on any other ref: only :<branch-slug>-<sha7>, no deploy.
+# Every target waits for frontend-check. Pull requests to main only run the check.
 on:
+  pull_request:
+    branches:
+      - main
   push:
     branches:
       - main
@@ -15,7 +19,8 @@ on:
       - 'v*'
   workflow_dispatch:
 
-# Separate groups so an official or branch build never cancels a prod deploy.
+# Separate groups so an official, branch or pull request run never cancels a
+# prod deploy.
 concurrency:
   group: >-
     ${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && 'frontend-deploy'
@@ -24,7 +29,33 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Runs code from pull requests, forks included: no secrets, read-only token.
+  # Forks cannot read repository variables, hence the fallback address.
+  frontend-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions: { contents: read }
+    env:
+      CMS_URL: ${{ vars.CMS_URL || 'https://matmuh.yusufacmaci.com/api' }}
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci
+      - run: npx eslint
+      # Not "npm run build": its prebuild step writes to the live CMS.
+      - run: npx next build --webpack
+
   frontend-build:
+    needs: frontend-check
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions: { contents: read, packages: write }
     env:
