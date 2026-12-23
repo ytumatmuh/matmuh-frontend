@@ -617,5 +617,9 @@ export const messages = {
     "Silinecek ders kaydı: {count}": "Course records to be deleted: {count}",
     "Kaç ders kaydının silineceği öğrenilemedi.": "The number of course records to be deleted could not be loaded.",
     "Kişi kalıcı olarak silinecek. Adına kayıtlı ders yok.": "This person will be deleted permanently. No courses are recorded under their name.",
+    "Bu kayıt kalıcı olarak silinecek.": "This record will be deleted permanently.",
+    "Dersin açıldığı dönemler, ders saatleri, öğrencilerin ders kayıtları, sınav tarihleri ve ders notları da silinir.": "The terms it was offered in, class hours, student enrolments, exam dates and course notes are deleted too.",
+    "Ders saatleri, öğrencilerin ders kayıtları ve sınav tarihleri de silinir.": "Class hours, student enrolments and exam dates are deleted too.",
+    "Bu dönemin ders saatleri haftalık programda ve takvimde görünmez olur.": "This term's class hours no longer appear in the weekly schedule or the calendar.",
   },
 };

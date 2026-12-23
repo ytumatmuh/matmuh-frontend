@@ -1,5 +1,11 @@
 // In these collections the panel's archive button deletes for good: the backend has no archive for them.
-const DELETED_FOR_GOOD = new Set(["staff"]);
+const DELETED_FOR_GOOD = new Set([
+  "staff",
+  "lectures",
+  "elective-groups",
+  "lecture-offerings",
+  "academic-terms",
+]);
 
 function parseRecordDelete(input, init, baseUrl) {
   if (init?.method !== "DELETE") return null;

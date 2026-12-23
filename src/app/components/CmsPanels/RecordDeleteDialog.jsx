@@ -10,6 +10,14 @@ const LOAD_TIMEOUT_MS = 5000;
 // The second half of a double click on the panel's button would land on the dialog.
 const SETTLE_MS = 400;
 
+// What disappears together with the record.
+const ALSO_GONE = {
+  lectures:
+    "Dersin açıldığı dönemler, ders saatleri, öğrencilerin ders kayıtları, sınav tarihleri ve ders notları da silinir.",
+  "lecture-offerings": "Ders saatleri, öğrencilerin ders kayıtları ve sınav tarihleri de silinir.",
+  "academic-terms": "Bu dönemin ders saatleri haftalık programda ve takvimde görünmez olur.",
+};
+
 async function read(url, headers, pick) {
   try {
     const res = await fetch(url, {
@@ -27,11 +35,13 @@ async function describe({ root, collection, slug }, headers) {
   const value = encodeURIComponent(slug);
   const [name, count] = await Promise.all([
     read(`${root}${collection}/lookup?slugs=${value}`, headers, (body) => body.items?.[0]?.label),
-    read(`${root}lecture-offerings?staffSlug=${value}&limit=1`, headers, (body) =>
-      Number.isInteger(body.total) ? body.total : null,
-    ),
+    collection === "staff"
+      ? read(`${root}lecture-offerings?staffSlug=${value}&limit=1`, headers, (body) =>
+          Number.isInteger(body.total) ? body.total : null,
+        )
+      : null,
   ]);
-  return { name: name || slug, count };
+  return { collection, slug, name: name || slug, count };
 }
 
 // The panel disables its button while it waits, which drops the focus to the page.
@@ -100,8 +110,9 @@ export default function RecordDeleteDialog({ baseUrl }) {
   };
   const cancel = () => choose(null);
 
-  const { name, count } = question;
-  const hasHistory = count !== 0;
+  const { collection, slug, name, count } = question;
+  const isStaff = collection === "staff";
+  const hasHistory = isStaff && count !== 0;
   const title = t("{name} silinsin mi?", { name });
 
   return (
@@ -155,9 +166,17 @@ export default function RecordDeleteDialog({ baseUrl }) {
             </Choice>
           </div>
         ) : (
-          <p className="px-5 py-4 text-[13px] leading-relaxed text-primary-500/80">
-            {t("Kişi kalıcı olarak silinecek. Adına kayıtlı ders yok.")}
-          </p>
+          <div className="space-y-2 px-5 py-4 text-[13px] leading-relaxed text-primary-500/80">
+            {isStaff ? (
+              <p>{t("Kişi kalıcı olarak silinecek. Adına kayıtlı ders yok.")}</p>
+            ) : (
+              <>
+                <p className="font-mono text-[11px] break-all text-primary-500/70">{slug}</p>
+                <p>{t("Bu kayıt kalıcı olarak silinecek.")}</p>
+                {ALSO_GONE[collection] && <p>{t(ALSO_GONE[collection])}</p>}
+              </>
+            )}
+          </div>
         )}
 
         <div className="flex justify-end gap-2 border-t border-primary-500/8 px-5 py-3">
@@ -172,7 +191,7 @@ export default function RecordDeleteDialog({ baseUrl }) {
           {!hasHistory && (
             <button
               type="button"
-              onClick={() => choose({ history: "keep" })}
+              onClick={() => choose(isStaff ? { history: "keep" } : {})}
               className="rounded-md bg-red-600 px-4 py-2 text-[12px] font-semibold text-white transition-colors hover:bg-red-700"
             >
               {t("Sil")}
