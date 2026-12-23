@@ -606,5 +606,16 @@ export const messages = {
     "Google Takvim'de Diğer takvimler → URL ile ekle'ye yapıştırın.": "Paste it into Google Calendar under Other calendars → From URL.",
     "Samsung Takvim gibi uygulamalar dosyayı açabilir.": "Apps such as Samsung Calendar can open the file.",
     "Programınız takviminize eklenir ve kendiliğinden güncellenir.": "Your timetable is added to your calendar and stays up to date.",
+
+    "{name} silinsin mi?": "Delete {name}?",
+    "Sil": "Delete",
+    "Geçmişte verdiği dersler ne olsun?": "What should happen to the courses they taught?",
+    "Geçmiş kalsın": "Keep the history",
+    "Kişi personel sayfasından kalkar; geçmişte verdiği dersler, ders notları, öğrenci kayıtları ve sınav tarihleri kalır, derslerde adı yazı olarak görünür.": "They leave the staff page; the courses they taught, course notes, student enrolments and exam dates stay, and the courses show their name as text.",
+    "Her şey silinsin": "Delete everything",
+    "Verdiği dersler, ders saatleri, öğrencilerin ders kayıtları ve sınav tarihleri kalıcı olarak silinir, geri getirilemez.": "The courses they taught, class hours, student enrolments and exam dates are deleted permanently and cannot be brought back.",
+    "Silinecek ders kaydı: {count}": "Course records to be deleted: {count}",
+    "Kaç ders kaydının silineceği öğrenilemedi.": "The number of course records to be deleted could not be loaded.",
+    "Kişi kalıcı olarak silinecek. Adına kayıtlı ders yok.": "This person will be deleted permanently. No courses are recorded under their name.",
   },
 };

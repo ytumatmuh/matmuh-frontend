@@ -10,6 +10,7 @@ import {
 } from "react";
 import { CmsProvider } from "inscribed";
 
+import RecordDeleteDialog from "@/app/components/CmsPanels/RecordDeleteDialog.jsx";
 import { useAuth } from "@/lib/auth";
 
 /**
@@ -77,7 +78,7 @@ export function useIsEditor() {
   return canEdit && editing;
 }
 
-export function AppCmsProvider({ panels, ...props }) {
+export function AppCmsProvider({ panels, children, ...props }) {
   const { user, getAccessToken, signOut } = useAuth();
   const [openRequest, setOpenRequest] = useState(0);
   const editing = useSyncExternalStore(
@@ -146,7 +147,10 @@ export function AppCmsProvider({ panels, ...props }) {
         getAccessToken={getAccessToken}
         userInfo={userInfo}
         onSignOut={onSignOut}
-      />
+      >
+        {children}
+        {canEdit && editing && <RecordDeleteDialog baseUrl={props.config.baseUrl} />}
+      </CmsProvider>
     </EditingContext.Provider>
   );
 }
