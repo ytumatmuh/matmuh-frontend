@@ -45,7 +45,7 @@ export default function SearchResults({ groups, term, onNavigate, id }) {
               {group.label}
             </span>
             {group.total > group.items.length && (
-              <span className="text-[10px] text-primary-500/70">{group.total} sonuç</span>
+              <span className="text-[10px] text-primary-500/70">{t("{count} sonuç", { count: group.total })}</span>
             )}
           </div>
           {group.items.map((hit) => (

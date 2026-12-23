@@ -87,9 +87,9 @@ export default function SearchOverlay({ open, onClose, onNavigate, fullScreen = 
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Ara..."
+                placeholder={t("Ara...")}
                 role="combobox"
-                aria-label="Sitede ara"
+                aria-label={t("Sitede ara")}
                 aria-autocomplete="list"
                 aria-expanded={hasResults}
                 aria-controls={listId}

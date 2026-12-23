@@ -219,7 +219,7 @@ function NotesBody({
                         <span aria-hidden>·</span>
                         <span className="inline-flex items-center gap-1">
                           <Eye size={11} strokeWidth={1.5} />
-                          {note.viewCount} görüntülenme
+                          {note.viewCount} {t("görüntülenme")}
                         </span>
                       </>
                     )}
@@ -234,7 +234,7 @@ function NotesBody({
                       disabled={busyId === note.id}
                       className="rounded-md bg-red-600 px-2 py-1 text-[11px] font-semibold text-white transition-colors hover:bg-red-700 disabled:opacity-40"
                     >
-                      {busyId === note.id ? "…" : "Onayla"}
+                      {busyId === note.id ? "…" : t("Onayla")}
                     </button>
                     <button
                       type="button"
@@ -252,7 +252,7 @@ function NotesBody({
                     }
                     className="shrink-0 rounded-md px-2 py-1 text-[11px] font-medium text-primary-500/70 transition-colors hover:bg-red-50 hover:text-red-700"
                   >
-                    {draft ? "İptal et" : "Kaldır"}
+                    {draft ? t("İptal et") : t("Kaldır")}
                   </button>
                 )}
               </li>

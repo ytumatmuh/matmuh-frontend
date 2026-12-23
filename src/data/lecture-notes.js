@@ -58,7 +58,7 @@ export function toOffering(offering) {
     .join(" ");
   return {
     term: term || null,
-    group: offering.groupNumber ? `Grup ${offering.groupNumber}` : null,
+    group: offering.groupNumber || null,
     instructor: offering.instructorName || null,
   };
 }

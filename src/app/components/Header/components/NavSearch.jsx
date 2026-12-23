@@ -47,7 +47,7 @@ export default function NavSearch({ open, onOpen, onClose }) {
           setQuery("");
           onOpen();
         }}
-        aria-label="Sitede ara"
+        aria-label={t("Sitede ara")}
         className="hidden lg:block pl-2 text-neutral-400 hover:text-white transition-colors"
       >
         <Search size={14} />
@@ -69,9 +69,9 @@ export default function NavSearch({ open, onOpen, onClose }) {
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Ara..."
+          placeholder={t("Ara...")}
           role="combobox"
-          aria-label="Sitede ara"
+          aria-label={t("Sitede ara")}
           aria-autocomplete="list"
           aria-expanded={showPanel}
           aria-controls={listId}
