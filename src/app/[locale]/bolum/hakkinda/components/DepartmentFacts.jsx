@@ -60,7 +60,7 @@ export default function DepartmentFacts({ staff, curriculum }) {
     {
       icon: BookOpen,
       value: curriculum.totalEcts,
-      label: "AKTS",
+      label: t("AKTS"),
       sub: `${curriculum.termCount} ${t("yarıyıl")} · ${curriculum.courseCount} ${t("ders")}`,
     },
     {

@@ -5,6 +5,8 @@ import { createPortal } from "react-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
 
+import { useT } from "@/i18n/useT";
+
 const FOCUSABLE =
   'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
@@ -19,6 +21,7 @@ export default function Modal({
   instantContent = false,
   children,
 }) {
+  const t = useT();
   const mounted = useSyncExternalStore(neverChanges, () => true, () => false);
   const [phase, setPhase] = useState("closed");
 
@@ -120,7 +123,7 @@ export default function Modal({
         <button
           type="button"
           onClick={onClose}
-          aria-label="Kapat"
+          aria-label={t("Kapat")}
           className="absolute top-4 right-4 z-10 p-2 rounded-lg text-white/60 hover:text-white hover:bg-white/10 transition-colors"
         >
           <X className="size-5" />

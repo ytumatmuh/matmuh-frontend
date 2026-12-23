@@ -80,7 +80,7 @@ export default function CalendarExportMenu({ offeringIds, onDownload }) {
     google: {
       href: `https://calendar.google.com/calendar/r?cid=${encodeURIComponent(webcal)}`,
       icon: ExternalLink,
-      title: "Google Takvim",
+      title: t("Google Takvim"),
       hint:
         platform === "android"
           ? t("Açılan sayfada Chrome menüsünden “Masaüstü sitesi”ni seçip Ekle'ye dokunun.")

@@ -501,7 +501,7 @@ export default function CurriculumPage({
                                             color: "rgba(29,36,69,0.3)",
                                           }}
                                         >
-                                          ({row.options.length} seçenek)
+                                          ({t("{count} seçenek", { count: row.options.length })})
                                         </span>
                                       )}
                                     </span>

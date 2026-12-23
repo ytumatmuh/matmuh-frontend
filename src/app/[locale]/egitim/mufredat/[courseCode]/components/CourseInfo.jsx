@@ -748,7 +748,7 @@ export default function CourseInfo({ course, sections = [] }) {
                           >
                             {availableInstructors.map((p) => (
                               <option key={p.name} value={p.name}>
-                                {p.name}
+                                {t(p.name)}
                               </option>
                             ))}
                           </select>
@@ -786,13 +786,13 @@ export default function CourseInfo({ course, sections = [] }) {
                         <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary-500/5 border border-primary-500/10 shrink-0">
                           <Database size={12} className="text-primary-500/70" />
                           <span className="text-[10px] font-bold text-primary-500/70 uppercase tracking-wider">
-                            OBS Verisi ({searchCode})
+                            {t("OBS Verisi")} ({searchCode})
                           </span>
                         </div>
                         <ShareStats
                           course={course}
                           termName={activeTerm?.name ?? ""}
-                          instructor={activeInstructor?.name ?? ""}
+                          instructor={t(activeInstructor?.name ?? "")}
                           stats={activeStats}
                           summary={statsSummary}
                           showSection={availableSections.length > 1}

@@ -25,6 +25,7 @@ import { useAuth } from "@/lib/auth";
 import DocumentPreview, { canPreview } from "@/app/components/DocumentPreview";
 import { SkeletonBlock, SkeletonLine } from "@/app/components/Skeleton";
 import { useT } from "@/i18n/useT";
+import { localizeTerm } from "@/i18n";
 
 const MAX_FILE_BYTES = 25 * 1024 * 1024;
 const ACCEPTED =
@@ -155,7 +156,11 @@ function NoteCard({ note, pending = false, onCancel, cancelling = false }) {
         </div>
         {note.offering && (
           <p className="mb-1.5 flex flex-wrap items-center gap-x-1.5 text-[11px] text-secondary-700">
-            {[note.offering.instructor, note.offering.term, note.offering.group]
+            {[
+              note.offering.instructor,
+              localizeTerm(t, note.offering.term),
+              note.offering.group && t("Grup {group}", { group: note.offering.group }),
+            ]
               .filter(Boolean)
               .map((part, index) => (
                 <span key={part}>
