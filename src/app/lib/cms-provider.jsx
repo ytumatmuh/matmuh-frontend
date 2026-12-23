@@ -8,10 +8,13 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
+import { useRouter } from "next/navigation";
 import { CmsProvider } from "inscribed";
 
 import RecordDeleteDialog from "@/app/components/CmsPanels/RecordDeleteDialog.jsx";
 import { useAuth } from "@/lib/auth";
+
+import { blockPages, recordPages, warmPages } from "./warm-pages.js";
 
 /**
  * @file Plugs our auth layer into inscribed's consumer-auth seams.
@@ -30,6 +33,8 @@ import { useAuth } from "@/lib/auth";
 
 const EDIT_ROLES = ["ROLE_ADMIN", "ROLE_EDITOR"];
 const STORAGE_KEY = "mm-cms-editing";
+// The new version is fetched behind the response to the warm-up request.
+const REFRESH_DELAY_MS = 500;
 
 const DEV_FORCE_ADMIN =
   process.env.NODE_ENV !== "production" &&
@@ -78,8 +83,15 @@ export function useIsEditor() {
   return canEdit && editing;
 }
 
-export function AppCmsProvider({ panels, children, ...props }) {
+export function AppCmsProvider({
+  panels,
+  onAfterSave,
+  onAfterCollectionSave,
+  children,
+  ...props
+}) {
   const { user, getAccessToken, signOut } = useAuth();
+  const router = useRouter();
   const [openRequest, setOpenRequest] = useState(0);
   const editing = useSyncExternalStore(
     subscribe,
@@ -126,6 +138,27 @@ export function AppCmsProvider({ panels, children, ...props }) {
     notify();
   }, []);
 
+  const afterSave = useCallback(
+    async (slug, locale) => {
+      await onAfterSave(slug, locale);
+      void warmPages(blockPages(locale));
+    },
+    [onAfterSave],
+  );
+
+  // The refresh drops the pages this browser holds (`staleTimes`), so a link opens the new list.
+  // Not after a block: the panel already shows it everywhere, and a refresh that
+  // comes back with the old version would take the editor's next draft with it.
+  const afterCollectionSave = useCallback(
+    async (key, slug) => {
+      await onAfterCollectionSave(key, slug);
+      void warmPages(recordPages(key, slug)).then(() =>
+        setTimeout(() => router.refresh(), REFRESH_DELAY_MS),
+      );
+    },
+    [onAfterCollectionSave, router],
+  );
+
   const editingValue = useMemo(
     () => ({ canEdit, editing, setEditing, openPanel, openRequest }),
     [canEdit, editing, setEditing, openPanel, openRequest],
@@ -142,6 +175,8 @@ export function AppCmsProvider({ panels, children, ...props }) {
     <EditingContext.Provider value={editingValue}>
       <CmsProvider
         {...props}
+        onAfterSave={afterSave}
+        onAfterCollectionSave={afterCollectionSave}
         panels={allowedPanels}
         isAdmin={canEdit && editing}
         getAccessToken={getAccessToken}

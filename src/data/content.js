@@ -2,6 +2,7 @@ import { cache } from "react";
 import { getCmsCollection, getCmsCollectionItem } from "inscribed/server";
 
 import { cmsConfig } from "@/app/lib/cms-config.js";
+import { recordTag } from "@/app/lib/record-tag.js";
 import { DEFAULT_LOCALE } from "@/i18n";
 import { CONTENT_CATEGORIES, announcementFromData } from "./content-shape";
 
@@ -135,7 +136,9 @@ export const getNews = cache(async ({ limit, offset = 0, locale } = {}) =>
 );
 
 const bySlug = cache(async (key, slug) => {
-  const item = await getCmsCollectionItem(cmsConfig, key, slug).catch(() => null);
+  const item = await getCmsCollectionItem(cmsConfig, key, slug, {
+    tags: [recordTag(key)],
+  }).catch(() => null);
   return item ? toAnnouncement(item) : null;
 });
 
