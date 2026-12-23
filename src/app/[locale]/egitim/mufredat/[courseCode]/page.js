@@ -8,11 +8,14 @@ import CourseInfo from "./components/CourseInfo";
 export async function generateMetadata({ params }) {
   const { courseCode, locale } = await params;
   const course = await getCourseByCode(courseCode, locale);
-  if (!course) return { title: "Ders bulunamadı" };
+  if (!course) return { title: locale === "en" ? "Course not found" : "Ders bulunamadı" };
 
   return {
     title: `${course.title} (${course.code})`,
-    description: `${course.title} dersi içeriği, kredi ve AKTS bilgileri, ölçme değerlendirme kriterleri.`,
+    description:
+      locale === "en"
+        ? `Course content, credits and ECTS, and assessment criteria for ${course.title}.`
+        : `${course.title} dersi içeriği, kredi ve AKTS bilgileri, ölçme değerlendirme kriterleri.`,
   };
 }
 

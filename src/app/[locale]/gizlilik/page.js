@@ -1,10 +1,13 @@
 import LegalPage from "@/app/components/LegalPage";
+import { pageMetadata } from "@/app/lib/metadata.js";
 
-export const metadata = {
-  title: "Gizlilik Politikası",
-  description:
-    "Matematik Mühendisliği Bölümü web sitesinin topladığı veriler, çerez kullanımı ve saklama süreleri.",
-};
+export const generateMetadata = pageMetadata({
+  title: { tr: "Gizlilik Politikası", en: "Privacy Policy" },
+  description: {
+    tr: "Matematik Mühendisliği Bölümü web sitesinin topladığı veriler, çerez kullanımı ve saklama süreleri.",
+    en: "The data collected by the website of the Department of Mathematical Engineering, its use of cookies and retention periods.",
+  },
+});
 
 const BODY = `
 <p>Bu sayfa, Yıldız Teknik Üniversitesi Matematik Mühendisliği Bölümü web sitesinin hangi verileri topladığını ve bunları nasıl kullandığını açıklar. Üniversitenin genel gizlilik ve KVKK metinleri yandaki bağlantılardan okunabilir; buradaki metin yalnızca bu sitenin kendi işleyişini anlatır.</p>

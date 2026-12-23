@@ -5,16 +5,19 @@ import Pagination from "@/app/components/Announcements/Pagination";
 import NewRecordDialog from "@/app/components/Announcements/NewRecordDialog";
 import { getNews } from "@/data/content";
 import { translate } from "@/i18n";
+import { pageMetadata } from "@/app/lib/metadata.js";
 
 const PER_PAGE = 12;
 
 export const revalidate = 3600;
 
-export const metadata = {
-  title: "Haberler | YTÜ Matematik Mühendisliği",
-  description:
-    "Bölümümüzden mezuniyet törenleri, kariyer etkinlikleri ve duyurulan programlara ilişkin haberler.",
-};
+export const generateMetadata = pageMetadata({
+  title: { tr: "Haberler | YTÜ Matematik Mühendisliği", en: "News" },
+  description: {
+    tr: "Bölümümüzden mezuniyet törenleri, kariyer etkinlikleri ve duyurulan programlara ilişkin haberler.",
+    en: "News from our department on graduation ceremonies, career events and announced programmes.",
+  },
+});
 
 export default async function NewsPage({ params: routeParams, searchParams }) {
   const { locale } = await routeParams;

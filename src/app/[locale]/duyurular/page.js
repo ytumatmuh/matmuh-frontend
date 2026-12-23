@@ -10,12 +10,15 @@ import Pagination from "@/app/components/Announcements/Pagination";
 import NewRecordDialog from "@/app/components/Announcements/NewRecordDialog";
 import { PAGE_SIZE, getAnnouncements, getCategoriesWithCounts } from "@/data/content";
 import { translate } from "@/i18n";
+import { pageMetadata } from "@/app/lib/metadata.js";
 
-export const metadata = {
-  title: "Duyurular",
-  description:
-    "Sınav programları, staj, mezuniyet ve ders kayıtlarına ilişkin bölüm duyuruları.",
-};
+export const generateMetadata = pageMetadata({
+  title: { tr: "Duyurular", en: "Announcements" },
+  description: {
+    tr: "Sınav programları, staj, mezuniyet ve ders kayıtlarına ilişkin bölüm duyuruları.",
+    en: "Department announcements on exam schedules, internships, graduation and course registration.",
+  },
+});
 
 export default async function AnnouncementsPage({ params: routeParams, searchParams }) {
   const { locale } = await routeParams;
