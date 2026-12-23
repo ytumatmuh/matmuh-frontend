@@ -35,6 +35,7 @@ function ErrorDetails({ error }) {
   const [report, setReport] = useState("");
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the report needs the browser's address and clock, so it cannot be rendered on the server
     setReport(errorReport(error));
   }, [error]);
 

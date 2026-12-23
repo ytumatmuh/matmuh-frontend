@@ -76,6 +76,7 @@ export default function SectionEnroll({ offeringId, schedule = [] }) {
 
   useEffect(() => {
     if (!isAuthenticated || !offeringId) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- load() sets state only after its requests
     void load().catch(() => setEnrolled(false));
   }, [isAuthenticated, offeringId, load]);
 

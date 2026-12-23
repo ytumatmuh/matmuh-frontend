@@ -63,6 +63,7 @@ export function useNoteReview({ request, pageSize = 20 }) {
   useEffect(() => {
     if (!isAdmin) return undefined;
     let alive = true;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- a new listing starts without the previous one's error
     setError(null);
     load()
       .then((data) => alive && setResult(data))
