@@ -5,9 +5,10 @@ import { UndefinedPlot } from "./components/MathPlot";
 import { getCmsRoute } from "@/app/lib/cms.jsx";
 import { translate } from "@/i18n";
 
-export const metadata = {
-  title: "Sayfa bulunamadı",
-};
+export async function generateMetadata() {
+  const { locale } = await getCmsRoute();
+  return { title: translate(locale, "Sayfa bulunamadı") };
+}
 
 const KISAYOLLAR = [
   { href: "/", label: "Anasayfa", icon: Home },

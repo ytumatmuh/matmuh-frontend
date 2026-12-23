@@ -15,29 +15,47 @@ const jbMono = JetBrains_Mono({
 });
 
 export const SITE_URL = "https://matmuh.yildiz.edu.tr";
-const SITE_NAME = "YTÜ Matematik Mühendisliği";
-const SITE_DESCRIPTION =
-  "Yıldız Teknik Üniversitesi Matematik Mühendisliği Bölümü: müfredat, ders programları, personel, duyurular ve haberler.";
-
-export const metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: {
-    default: `${SITE_NAME} | Yıldız Teknik Üniversitesi`,
-    template: `%s | ${SITE_NAME}`,
+const SITE = {
+  tr: {
+    name: "YTÜ Matematik Mühendisliği",
+    title: "YTÜ Matematik Mühendisliği | Yıldız Teknik Üniversitesi",
+    description:
+      "Yıldız Teknik Üniversitesi Matematik Mühendisliği Bölümü: müfredat, ders programları, personel, duyurular ve haberler.",
+    ogLocale: "tr_TR",
   },
-  description: SITE_DESCRIPTION,
-  openGraph: {
-    type: "website",
-    locale: "tr_TR",
-    siteName: SITE_NAME,
-    title: `${SITE_NAME} | Yıldız Teknik Üniversitesi`,
-    description: SITE_DESCRIPTION,
-  },
-  robots: {
-    index: true,
-    follow: true,
+  en: {
+    name: "YTU Mathematical Engineering",
+    title: "YTU Mathematical Engineering | Yıldız Technical University",
+    description:
+      "Department of Mathematical Engineering at Yıldız Technical University: curriculum, class schedules, staff, announcements and news.",
+    ogLocale: "en_US",
   },
 };
+
+export async function generateMetadata() {
+  const { locale } = await getCmsRoute();
+  const site = SITE[locale] ?? SITE.tr;
+
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: {
+      default: site.title,
+      template: `%s | ${site.name}`,
+    },
+    description: site.description,
+    openGraph: {
+      type: "website",
+      locale: site.ogLocale,
+      siteName: site.name,
+      title: site.title,
+      description: site.description,
+    },
+    robots: {
+      index: true,
+      follow: true,
+    },
+  };
+}
 
 export const viewport = {
   interactiveWidget: "resizes-content",
